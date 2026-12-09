@@ -27,7 +27,7 @@ python3 test/e2e_offline.py     # 12 offline-durability and recovery checks
 Test output: `docs/TEST_RESULTS.md`.
 
 ## Layout
-`core/engine.js` forecaster, demand predictor, planner · `core/sim.js` shared simulator + system definitions · `sw.js` Weather Lab (simulated network/backend) under the Pulse Broker · `app.js` probes, IndexedDB edit queue, lifecycle · `ui.js` visual layer · `bench/` benchmark · `docs/` analysis.
+`core/engine.js` forecaster, demand predictor, planner · `core/sim.js` shared simulator + system definitions · `sw.js` Weather Lab (simulated network/backend) under the Pulse Broker · `app.js` probes, IndexedDB edit queue, lifecycle · `ui.js` visual layer · `fonts/` self-hosted fonts (no external requests) · `bench/` benchmark · `docs/` analysis.
 
 ## Deploy
 Push to GitHub → Settings → Pages → branch `main` / root. Open `https://<you>.github.io/<repo>/`.

@@ -12,6 +12,7 @@ Covered: engine state machine, forecasting hygiene (no future leakage, determini
 3. Forced-outage checkbox stayed checked after choosing a named scenario; manual sliders did not apply until a second click.
 4. Service worker kept one global engine mode, so the page and the experiment iframes overwrote each other's mode (now per client).
 5. `ui.js` and `core/sim.js` were missing from the offline shell cache.
+7. The page loaded Google Fonts from an external host; where the network is blocked (CI) that request failed with `net::ERR_FAILED` and failed the console-error test. Fonts are now self-hosted in `fonts/` (OFL); the test blocks all non-local traffic and no longer has an ignore-list.
 6. Scenario changes silently zeroed the backend's applied counter (now explicit `reset`).
 
 ## Unit tests (`npm test`)

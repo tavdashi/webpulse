@@ -4,13 +4,15 @@ import sys, time
 from playwright.sync_api import sync_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8124/"
 R = []
+ORIGIN = BASE[:BASE.index('/', 8)] if '/' in BASE[8:] else BASE
 def check(n, c, info=""): R.append((n, bool(c))); print(("PASS " if c else "FAIL ") + n + (f"  [{info}]" if info else ""), flush=True)
 def lab(pg): return pg.evaluate("fetch('lab/state').then(r=>r.json())")
-IGN = ("fonts.googleapis", "fonts.gstatic", "ERR_NAME_NOT_RESOLVED", "ERR_INTERNET_DISCONNECTED")   # web fonts are the only external dependency; the page has fallbacks
+# No ignore-list: every console error and every failed request counts. Requests to anything but the app's own origin are aborted, so any external dependency would fail this test (hermetic, like a CI sandbox without internet).
 def boot(b, **kw):
-    ctx = b.new_context(**kw); pg = ctx.new_page(); errs = []
+    ctx = b.new_context(**kw); ctx.route(lambda u: not u.startswith(ORIGIN), lambda r: r.abort('failed')); pg = ctx.new_page(); errs = []
+    pg.on("requestfailed", lambda r: None if "ERR_ABORTED" in (r.failure or "") else errs.append(f"requestfailed: {r.url[:100]} [{r.resource_type}] {r.failure}"))   # ERR_ABORTED = deliberate cancellation (Reset removes the experiment iframes and cancels their in-flight probes); every other failure counts
     pg.on("pageerror", lambda e: errs.append("pageerror: " + str(e)[:150]))
-    pg.on("console", lambda m: errs.append("console: " + m.text[:150]) if m.type == "error" and not any(i in m.text for i in IGN) else None)
+    pg.on("console", lambda m: errs.append("console: " + m.text[:150]) if m.type == "error" else None)
     pg.goto(BASE); pg.wait_for_function("navigator.serviceWorker.controller", timeout=20000); time.sleep(3); return ctx, pg, errs
 with sync_playwright() as p:
     b = p.chromium.launch()

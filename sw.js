@@ -1,8 +1,8 @@
 // WebPulse service worker = Weather Lab (simulated network + backend) underneath + Pulse Broker (the engine's executor) on top.
 // Everything lives here so the app is fully static and runs from GitHub Pages.
 importScripts('core/scenarios.js');
-const SCN = globalThis.WP_SCN, BASE = new URL(self.registration.scope).pathname, C = 'pulse-v9', LC = 'lab-v1';
-const SHELL = ['./', 'index.html', 'app.js', 'ui.js', 'core/engine.js', 'core/scenarios.js', 'core/sim.js', 'bench/results.json', 'bench/results.md', 'manifest.webmanifest', 'icon.svg'];
+const SCN = globalThis.WP_SCN, BASE = new URL(self.registration.scope).pathname, C = 'pulse-v10', LC = 'lab-v1';
+const SHELL = ['./', 'index.html', 'app.js', 'ui.js', 'core/engine.js', 'core/scenarios.js', 'core/sim.js', 'bench/results.json', 'fonts/fonts.css', 'fonts/space-grotesk-latin-500-normal.woff2', 'fonts/space-grotesk-latin-700-normal.woff2', 'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-500-normal.woff2', 'fonts/ibm-plex-mono-latin-400-normal.woff2', 'fonts/ibm-plex-mono-latin-500-normal.woff2', 'bench/results.md', 'manifest.webmanifest', 'icon.svg'];
 const modes = new Map(); let L = null, fn = SCN.tunnel; const stats = { in: 0, raw: 0, applied: 0, dedup: 0 }   // dedup = replays suppressed by the idempotency key
 , seen = new Set();
 const cn = on => (on ? 'pulse-on-v8' : 'pulse-off-v8');   // separate caches: baseline never benefits from WebPulse's prefetching
