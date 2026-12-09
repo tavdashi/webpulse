@@ -1,0 +1,10 @@
+{
+  "name": "webpulse",
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node test/run.js",
+    "bench": "node bench/run.js && node bench/summarise.mjs",
+    "e2e": "python3 test/e2e_home.py && python3 test/e2e_offline.py"
+  }
+}

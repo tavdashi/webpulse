@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebPulse · Predictive network intelligence</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#101523">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#101523;--in:#25334C;--gr:#252A37;--lime:#B5F36A;--lav:#A18BFF;--cor:#FF9B72;--cy:#55C9DC;--iv:#E9E6DE;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--iv);font:16px/1.55 Inter,system-ui,sans-serif;background:radial-gradient(1200px 700px at 78% -5%,#25334C 0,transparent 60%),radial-gradient(900px 600px at 0 40%,#1b2340 0,transparent 55%),var(--bg)}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}.m,dd,#state,pre,td{font-family:"IBM Plex Mono",ui-monospace,monospace}
+nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;gap:1.2rem;align-items:center;padding:.6rem 1.2rem;background:#101523cc;backdrop-filter:blur(8px);font-size:.9rem;flex-wrap:wrap}
+nav b{font-family:"Space Grotesk";margin-right:auto}nav a{color:var(--iv);text-decoration:none;opacity:.8}nav a:hover{opacity:1;color:var(--lime)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+#hero{position:relative;min-height:100vh;padding:4.5rem 1.2rem 1rem;overflow:hidden}#land{position:absolute;left:0;right:0;bottom:0;height:64%;width:100%;touch-action:pan-y;cursor:crosshair}
+.hc{position:relative;max-width:46rem;pointer-events:none}.hc a,.hc button{pointer-events:auto}.hc h1{font-size:clamp(1.9rem,4.6vw,3.6rem);line-height:1.04;font-weight:700}.hc p{max-width:34rem;opacity:.85}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap;margin:1rem 0}
+.btn,button{font:inherit;color:var(--iv);background:var(--gr);border:1px solid #3a4560;border-radius:6px;padding:.5rem .9rem;cursor:pointer;text-decoration:none}.btn.p,button.p{background:var(--lime);color:#101523;border-color:var(--lime);font-weight:500}
+button:hover{border-color:var(--lime)}
+.hs{display:flex;gap:2rem;flex-wrap:wrap;align-items:baseline}#state{font-size:2.4rem;font-weight:500}.m{font-size:.85rem}.src{color:var(--cy)}
+.Healthy{color:var(--lime)}.Watch,.Prepare{color:var(--lav)}.Degraded,.Offline{color:var(--cor)}.Recovering{color:var(--cy)}
+section{padding:3.5rem 1.2rem;max-width:1180px;margin:auto}h2{font-size:clamp(1.6rem,3.4vw,2.5rem);margin-bottom:.4rem}.sub{opacity:.75;max-width:40rem;margin:0 0 1.2rem}
+.split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:2rem}@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.panel{border-left:2px solid var(--in);padding-left:1rem}.panel h3{margin:.2rem 0 .5rem;font-size:1rem}
+svg{width:100%;height:auto;display:block}label{display:block;font-size:.9rem;margin:.5rem 0}input[type=range]{width:100%;accent-color:#A18BFF}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;margin:.4rem 0}dt{opacity:.7;font-size:.9rem}dd{margin:0;text-align:right;font-size:.9rem}
+#bar{display:flex;height:34px;gap:2px;margin:.6rem 0}#bar i{display:block;font:.7rem "IBM Plex Mono";overflow:hidden;white-space:nowrap;padding:.4rem .3rem;color:#101523}
+.big{font-size:2.6rem;color:var(--lime)}#strip{display:flex;height:10px;gap:1px;margin:.4rem 0}#strip i{flex:1;background:var(--in)}
+#strip .Healthy{background:var(--lime)}#strip .Watch,#strip .Prepare{background:var(--lav)}#strip .Degraded,#strip .Offline{background:var(--cor)}#strip .Recovering{background:var(--cy)}
+details{border-bottom:1px solid var(--in);padding:.4rem 0}summary{cursor:pointer;font-size:.92rem}details p{margin:.4rem 0 .4rem 1rem;font-size:.85rem;opacity:.85}
+#job img{width:100%;border-radius:6px;aspect-ratio:2/1;object-fit:cover;background:var(--in)}textarea{width:100%;min-height:4rem;background:var(--gr);color:var(--iv);border:1px solid #3a4560;border-radius:6px;padding:.5rem;font:inherit}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}select,input[type=file]{color:var(--iv);background:var(--gr);border:1px solid #3a4560;border-radius:6px;padding:.4rem;font:inherit}
+table{border-collapse:collapse;font-size:.8rem;width:100%}td,th{border-bottom:1px solid var(--in);padding:.25rem .4rem;text-align:left}.scroll{overflow-x:auto;max-width:100%}
+#tip{position:absolute;z-index:3;pointer-events:none;background:#101523ee;border:1px solid #3a4560;border-radius:6px;padding:.35rem .6rem;font-size:.78rem;display:none;max-width:16rem}
+#am text{font:11px "IBM Plex Mono",monospace;fill:#E9E6DE}#am .nd{fill:#252A37;stroke:#3a4560;cursor:pointer}#am .nd:focus-visible,#am .nd.on{stroke:#B5F36A}#am path{fill:none;stroke:#3a4560;stroke-width:1.5}
+.chip{display:inline-block;margin:.15rem .3rem .15rem 0;padding:.15rem .5rem;border:1px solid #3a4560;border-radius:99px;font:.75rem "IBM Plex Mono",monospace}.chip.y{border-color:#B5F36A;color:#B5F36A}.chip.n{opacity:.6}
+#bm button[aria-pressed=true]{border-color:#B5F36A;color:#B5F36A}#dock{display:none}
+@media(max-width:700px){.lede,.legend,#mode{display:none}.hc h1{font-size:1.75rem}#state{font-size:1.7rem}.cta{margin:.5rem 0}nav{gap:.7rem;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;font-size:.8rem}nav b{margin-right:.5rem}nav .btn{display:none}#hero{min-height:auto;display:flex;flex-direction:column;padding-bottom:0}#land{position:relative;order:2;height:320px;width:calc(100% + 2rem);margin:.8rem -1rem 0;bottom:auto}.hc{order:1}.src{font-size:.75rem}section{padding:2.2rem 1rem}body{padding-bottom:3.6rem}
+#dock{display:flex;position:fixed;inset:auto 0 0;z-index:6;gap:.7rem;align-items:center;justify-content:space-between;padding:.55rem .9rem;background:#101523f2;border-top:1px solid #3a4560}button,.btn,select,input[type=range]{min-height:44px}.hs{gap:1rem}}
+#fq,#xsum,#xtl,#bn,#bp,#dt,#mt,#life,#pred{overflow-x:auto;max-width:100%}
+#pin{pointer-events:none;position:absolute;z-index:3;right:12px;top:40%;max-width:19rem;background:#101523ee;border:1px solid #B5F36A;border-radius:6px;padding:.4rem .6rem;font-size:.78rem;display:none}
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.exp iframe{width:100%;height:430px;border:1px solid #3a4560;border-radius:8px;background:#101523}@media(max-width:700px){.exp{grid-template-columns:minmax(0,1fr)}}
+.embed nav,.embed #hero,.embed section:not(#desk),.embed #dock{display:none!important}.embed section{padding:.6rem}.embed .split{grid-template-columns:minmax(0,1fr)}.embed h2,.embed .sub{display:none}.embed #job img{display:none}.embed #desk .row,.embed #pred,.embed textarea{display:none}.embed #job h2{display:block;font-size:1.05rem}.embed #job{min-height:3rem}.embed body{padding:0}
+.chip.lc-req{border-color:#A18BFF;color:#A18BFF}.chip.lc-dl{border-color:#55C9DC;color:#55C9DC}.chip.lc-ok{border-color:#B5F36A;color:#B5F36A}.chip.lc-bad{border-color:#FF9B72;color:#FF9B72}.chip.lc-sel{border-color:#E9E6DE}.chip.lc-used{background:#E9E6DE22;border-color:#E9E6DE}
+.legend{font-size:.72rem;opacity:.85}.sw{display:inline-block;width:18px;height:0;border-top:2px solid;margin:0 4px 0 10px;vertical-align:middle}.sw-m{border-color:#E9E6DE}.sw-p{border-color:#A18BFF;border-top-style:dashed}.sw-e{border-color:#A18BFF;border-top-width:6px;opacity:.4}.sw-u{border-color:#8a93a8;border-top-style:dotted}.sw-r{border-color:#B5F36A}
+#land:focus-visible{outline:3px solid #B5F36A;outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav aria-label="Primary"><b>WebPulse</b><a href="#hero">Overview</a><a href="#exp">Experiment</a><a href="#replay">Replay</a><a href="#forecast">Forecast</a><a href="#budget">Budget</a><a href="#lab">Weather Lab</a><a href="#desk">PulseDesk</a><a href="#arch">Architecture</a><a href="#bench">Benchmark</a><a class="btn p" href="#desk">Enter demo</a></nav>
+<header id="hero"><canvas id="land" role="img" aria-label="Generative landscape of the network. Calm lines mean healthy, turbulence means degradation, broken lines mean outage."></canvas><div id="tip" class="m"></div><div id="pin" class="m"></div>
+<div class="hc"><h1>The network changes. Your application doesn’t have to break.</h1><p class="lede">WebPulse predicts connectivity degradation and prepares your application before the connection fails.</p>
+<div class="cta"><a class="btn p" href="#forecast">Explore WebPulse</a><a class="btn" href="#desk">Enter interactive demo</a><button id="view" aria-pressed="false">Show predicted landscape</button><button id="pause">Pause</button></div>
+<div class="hs"><span id="state" class="Healthy" aria-live="polite">–</span><span class="m">Risk score (15 s) <b id="p15">–</b></span><span class="m">safe <b id="bw">–</b></span></div>
+<p class="m src" id="src"></p><p class="m legend"><span class="sw sw-m"></span>measured (solid) <span class="sw sw-p"></span>forecast (dashed lavender) <span class="sw sw-e"></span>current estimate (band) <span class="sw sw-u"></span>unavailable (labelled) <span class="sw sw-r"></span>resource state · field is keyboard accessible: ←/→ horizon, ↑/↓ region, Enter pins, Esc clears</p><span id="mode" class="m"></span></div></header>
+
+<section id="exp"><h2>Live experiment</h2><p class="sub">Two copies of PulseDesk run side by side under the same simulated network clock and the same route: WebPulse on the left, a strong reactive PWA on the right. An edit is made mid-outage in both.</p>
+<div class="row"><button id="xrun" class="p">Run repeatable experiment (tunnel, 95 s)</button><button id="xpause" disabled>Pause</button><button id="xreset">Reset</button><span class="m" id="xst">Idle. Simulated network, not field data.</span></div>
+<div class="exp"><iframe id="fon" title="WebPulse copy of PulseDesk"></iframe><iframe id="foff" title="Reactive baseline copy of PulseDesk"></iframe></div>
+<div id="xsteps" role="list" aria-label="Experiment steps"></div><div id="xsum" class="m"></div><div id="xtl" class="m"></div><p class="sub">Live mode: use the Weather Lab controls below; every section reacts to the same engine.</p></section>
+<section id="replay"><h2>Counterfactual replay</h2><p class="sub">One network trace, one seed, ten strategies. This runs the same simulator as <span class="m">npm run bench</span> (<span class="m">core/sim.js</span>) in your browser: every strategy sees identical bandwidth, latency, jitter and user actions, so differences come only from policy. It is a model of one user, not field data.</p>
+<div class="row"><label>Scenario <select id="rscn"><option>tunnel</option><option>commute</option><option>congested</option><option>lift</option><option>flapping</option><option>volatile</option></select></label><label>Seed <input id="rseed" type="number" min="1" max="999" value="1" style="width:5rem"></label><button id="rrun" class="p">Replay all strategies</button><span class="m" id="rst">Not run yet.</span></div>
+<div class="scroll" id="rtab"></div><svg id="rsvg" role="img" aria-label="Timeline of user actions per strategy on the same network trace" style="display:none"></svg>
+<label id="rtl" style="display:none">Inspect second: <b id="rtv" class="m">0</b> <input id="rt" type="range" min="0" max="599" value="0"></label><div id="rdet" class="m scroll"></div></section>
+<section id="forecast"><h2>Network Time Machine</h2><p class="sub">Measured conditions on the left, the engine’s forecast on the right (lavender). Drag to choose a horizon.</p>
+<div class="split"><div><svg id="tm" viewBox="0 0 760 240" role="img" aria-label="Forecasting instrument: measured bandwidth to the left of now, predicted risk and bandwidth band to the right. Drag to choose a horizon." style="touch-action:pan-y;cursor:ew-resize"></svg>
+<label>Horizon: <b id="hl" class="m">+15 s</b><input id="h" type="range" min="0" max="30" value="15"></label></div>
+<div class="panel"><h3>At this horizon</h3><dl id="tmd"></dl><div id="tma"></div><button id="prep" class="p">Execute preparation</button></div></div></section>
+
+<section id="budget"><h2>Resilience Budget</h2><p class="sub">One budget, spent by value per byte: time to degradation × pessimistic bandwidth × (1 − foreground reserve).</p>
+<div class="split"><div><div id="bar" aria-hidden="true"></div><p class="m" id="bf"></p><div id="mt" class="m"></div><div class="scroll" id="dt"></div></div>
+<div class="panel"><label>Foreground traffic reserve <b id="rl" class="m">30%</b><input id="res" type="range" min="0" max="80" value="30"></label><p class="sub">Every action below goes through one planner and is checked against all four budgets.</p><div id="life"></div></div></div></section>
+
+<section id="ledger-s"><h2>Decision ledger</h2><div class="split"><div><label>Filter <select id="lf"><option value="">All events</option><option value="state">State changes</option><option value="prefetch">Preparation</option><option value="cache">Cache</option><option value="queue">Queue and sync</option></select></label><div id="ledger"></div></div>
+<div class="panel"><p class="sub">Saved by WebPulse</p><div class="big m" id="saved">0</div><p class="sub">Jobs served from preparation while the link was at risk or down.</p><div id="strip"></div></div></div></section>
+
+<section id="lab"><h2>Weather Lab</h2><p class="sub">These controls change the real simulated network under the app and its service worker. The baseline window sees the identical conditions.</p>
+<div class="split"><div><div class="row"><label>Scenario <select id="scn"><option>tunnel</option><option>commute</option><option>congested</option><option>lift</option><option>flapping</option><option>volatile</option><option>steady</option></select></label><label>Real trace <input type="file" id="trace" accept=".txt,.csv,.log"></label></div>
+<label>Bandwidth <b id="mbl" class="m">8 Mbps</b><input id="mbw" type="range" min="0" max="10" step=".1" value="8"></label><label>RTT <b id="mrl" class="m">40 ms</b><input id="mrtt" type="range" min="20" max="2000" step="10" value="40"></label><label>Packet loss <b id="mll" class="m">0%</b><input id="mloss" type="range" min="0" max="50" value="0"></label><label><input type="checkbox" id="mout"> Force outage</label><div class="row" role="group" aria-label="Scenario playback"><button id="pl-pause">Pause</button><button id="pl-play">Play</button><button id="pl-step">Step +5 s</button><button id="pl-restart">Restart</button></div>
+<div class="row"><button id="mset" class="p">Apply manual conditions</button><a class="btn" href="?engine=off" target="_blank" rel="noopener">Open baseline window</a></div></div>
+<div class="panel"><dl><dt>Actual network</dt><dd id="truth">–</dd></dl></div></div></section>
+
+<section id="desk"><h2>PulseDesk</h2><p class="sub">A field-service app. Press start, then switch scenarios and watch the job queue keep working.</p>
+<div class="split"><div><div id="job" aria-live="polite"><h2>No job open</h2></div><textarea id="note" aria-label="Job notes" placeholder="Notes for this job"></textarea>
+<div class="row"><label>Route <select id="dir"><option value="1">forward</option><option value="-1">backward</option><option value="2">skip 2</option><option value="r">random</option></select></label><label>Job # <input id="jn" type="number" min="0" max="399" value="200" style="width:5rem"></label><button id="jump">Jump</button><button id="nopri">Disable demo prior</button></div><div id="pred" class="m"></div>
+<div class="row"><button id="save" class="p">Save note</button><button id="log">Paste 6 KB log</button><button id="photo">Attach photo</button><button id="prev">Previous job</button><button id="next">Next job</button><button id="auto">Start technician route</button></div></div>
+<div class="panel"><dl><dt>Jobs opened / failed</dt><dd id="okf">0 / 0</dd><dt>Edits waiting to sync</dt><dd id="queue">0</dd><dt>Bytes raw → wire</dt><dd id="bytes">0 → 0</dd><dt>Background syncs</dt><dd id="bg">0</dd></dl></div></div></section>
+
+<section id="arch"><h2>Architecture explorer</h2><p class="sub">Select a component to see its live internals.</p><div class="split"><svg id="am" viewBox="0 0 760 330" role="img" aria-label="Architecture map. Packets travel along connections when real messages occur."></svg><pre id="ad" class="m panel" style="white-space:pre-wrap"></pre></div></section>
+<section id="bench"><h2>Benchmark</h2><p class="sub">Generated by <span class="m">bench/run.js</span>: identical network and route for every system.</p><div class="row" id="bm" role="group" aria-label="Metric"></div><svg id="bc" viewBox="0 0 760 600" role="img" aria-label="Benchmark comparison by scenario"></svg><p class="sub" id="bsub">Loading benchmark…</p><div id="fq"></div><label>Reliability diagram: <select id="relsel"></select></label><svg id="rel" viewBox="0 0 300 300" style="max-width:340px" role="img" aria-label="Reliability diagram of the risk score"></svg><div id="bn" class="m"></div><div class="scroll" id="bp"></div><details><summary>Raw results table</summary><div class="scroll" id="bt">Loading…</div></details></section>
+<div id="dock"><span id="dstate" class="m"></span><span id="dp" class="m"></span><button id="dprep" class="p">Prepare</button></div><script type="module" src="ui.js"></script></body></html>

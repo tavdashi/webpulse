@@ -1,0 +1,22 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm test
+      - run: node bench/fetch-traces.mjs || true
+      - run: npm run bench
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8124 &
+          sleep 2
+          python3 test/e2e_home.py
+          python3 test/e2e_offline.py
+      - uses: actions/upload-artifact@v4
+        with: { name: results, path: "bench/results.md\ndocs/ABLATIONS.md" }
